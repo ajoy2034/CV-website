@@ -18,13 +18,28 @@
   <body class="bg-white text-[#111827] antialiased selection:bg-[#1E40AF]/15 selection:text-[#1E3A8A]">
     <div id="root"></div>
     <script>
-      if (
-        location.hostname.endsWith('github.io') &&
-        !location.pathname.includes('/docs/') &&
-        document.querySelector('script[src="/src/main.tsx"]')
-      ) {
-        location.replace('./docs/');
-      }
+      (function () {
+        var isRawEntry = Boolean(document.querySelector('script[src="/src/main.tsx"]'));
+        var isLocal =
+          location.hostname === 'localhost' ||
+          location.hostname === '127.0.0.1' ||
+          location.hostname.endsWith('.run.app');
+        if (!isRawEntry || isLocal || location.pathname.includes('/docs/')) return;
+        fetch('./docs/index.html', { method: 'HEAD' })
+          .then(function (res) {
+            if (res.ok) {
+              location.replace('./docs/');
+            } else {
+              document.getElementById('root').innerHTML =
+                '<div style="max-width:540px;margin:80px auto;padding:24px;font-family:system-ui,sans-serif;color:#111827;line-height:1.6">' +
+                '<h1 style="font-size:20px;margin:0 0 12px">Build required for GitHub Pages</h1>' +
+                '<p style="margin:0 0 12px;color:#475569">GitHub Pages is serving the unbuilt source folder instead of the compiled site.</p>' +
+                '<p style="margin:0;color:#475569">Push the latest files from this project, then open <strong>Settings &rarr; Pages</strong> and set either <strong>Source: GitHub Actions</strong> or <strong>Branch: main / Folder: /docs</strong>.</p>' +
+                '</div>';
+            }
+          })
+          .catch(function () {});
+      })();
     </script>
   </body>
 </html>
