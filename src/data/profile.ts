@@ -82,8 +82,8 @@ export const PROFILE: ProfileData = {
   linkedinUrl: 'https://linkedin.com/in/ajoy-saha',
   linkedinLabel: 'linkedin.com/in/ajoy-saha',
   address: 'Shere-Bangla Hall, University of Barishal, Barishal, Bangladesh',
-  portraitUrl: '/assets/ajoy_portrait.jpg',
-  cvUrl: '/assets/aistudio/AJOY_SAHA_f61793c9.pdf',
+  portraitUrl: `${import.meta.env.BASE_URL}assets/ajoy_portrait.jpg`,
+  cvUrl: `${import.meta.env.BASE_URL}assets/aistudio/AJOY_SAHA_f61793c9.pdf`,
   objective:
     'To build a career in sales and marketing, applying my academic knowledge in marketing, research experience, communication, and interpersonal skills to strengthen customer relationships, identify market opportunities, achieve business objectives, and contribute to organizational growth.',
 };
