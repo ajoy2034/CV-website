@@ -16,6 +16,15 @@
   <body class="bg-white text-[#111827] antialiased selection:bg-[#1E40AF]/15 selection:text-[#1E3A8A]">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <script>
+      if (
+        location.hostname.endsWith('github.io') &&
+        !location.pathname.includes('/docs/') &&
+        document.querySelector('script[src="/src/main.tsx"]')
+      ) {
+        location.replace('./docs/');
+      }
+    </script>
   </body>
 </html>
 
